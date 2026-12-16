@@ -1132,6 +1132,8 @@ impl Validate for AnimatePacketPayload {
 /// Protocol type AnimatedImageData.
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct AnimatedImageData {
+    /// Runtime constraint: `ImageBytes` size must equal `Width` * `Height` * 4.
+    ///
     /// Documented as "SkinImage".
     pub skin_image: SkinImage,
     /// Documented as "AnimatedTextureType".
@@ -23085,10 +23087,14 @@ pub struct SerializedSkin {
     ///
     /// Documented as "ResourcePatch".
     pub resource_patch: BedrockString,
+    /// Runtime constraint: `ImageBytes` size must equal `Width` * `Height` * 4.
+    ///
     /// Documented as "ImageData".
     pub image_data: SkinImage,
     /// Documented as "AnimatedImageData".
     pub animated_image_data: Vec<AnimatedImageData>,
+    /// Runtime constraint: `ImageBytes` size must equal `Width` * `Height` * 4.
+    ///
     /// Documented as "CapeImageData".
     pub cape_image_data: SkinImage,
     /// Runtime constraint: Verify that the string contains valid depth-limited JSON
